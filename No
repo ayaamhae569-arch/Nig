@@ -1,0 +1,32 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local function disableDeclineButton(gui)
+	for _, child in ipairs(gui:GetDescendants()) do
+		if child:IsA("TextButton") and child.Text:lower():find("decline") then
+			child.Enabled = false
+			child.Visible = false
+		end
+	end
+end
+
+local function waitForTradeGui()
+	while true do
+		local tradeGui = playerGui:FindFirstChild("TradeGui")
+		if tradeGui then
+			disableDeclineButton(tradeGui)
+			break
+		end
+
+		wait(0.5)
+	end
+end
+
+waitForTradeGui()
+
+playerGui.ChildAdded:Connect(function(child)
+	if child.Name == "TradeGui" then
+		disableDeclineButton(child)
+	end
+end)
